@@ -1,9 +1,9 @@
 ---
 import PokerChip from './PokerChip.astro';
-import Signature from './Signature.astro';
 import { site } from '../data/site';
 
 const year = new Date().getFullYear();
+const words = site.name.split(' ');
 ---
 
 <section class="hero">
@@ -17,8 +17,13 @@ const year = new Date().getFullYear();
       {site.role} · Portfolio {year}
     </p>
     <h1>
-      <span class="sr-only">{site.name}</span>
-      <Signature />
+      {
+        words.map((w, i) => (
+          <span class="word" style={`--i:${i}`}>
+            <span>{w}</span>
+          </span>
+        ))
+      }
     </h1>
     <p class="hero__tagline">{site.tagline}</p>
     <div class="hero__cta">
@@ -69,10 +74,22 @@ const year = new Date().getFullYear();
     letter-spacing: 0;
   }
 
-  /* The name is the handwritten signature, which writes itself in on load. */
   h1 {
-    width: min(100%, 40rem);
-    color: var(--candle);
+    font-size: clamp(4rem, 12vw, 10.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.025em;
+    max-width: 9ch;
+  }
+  .word {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+  .word > span {
+    display: inline-block;
+    transform: translateY(105%);
+    animation: word 1.4s var(--ease) forwards;
+    animation-delay: calc(0.35s + var(--i) * 0.12s);
   }
   .hero__tagline {
     margin-top: 2.25rem;
@@ -112,6 +129,11 @@ const year = new Date().getFullYear();
     animation: drip 2.6s var(--ease-soft) infinite;
   }
 
+  @keyframes word {
+    to {
+      transform: none;
+    }
+  }
   @keyframes rise {
     from {
       opacity: 0;
