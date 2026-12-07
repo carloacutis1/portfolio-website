@@ -30,7 +30,6 @@ Live at **https://www.henryacooper.com** (henryacooper.com redirects there), hos
 
 - Every push to `main` triggers a new deploy automatically.
 - The domain is registered at Porkbun. Its DNS records point to Vercel; use the exact values shown under Vercel → Project → Settings → Domains.
-- Never commit the original resume in the project root (it has a home address and phone). It's git-ignored; the public copy lives in `public/resume.pdf`.
 
 ## Notes
 
